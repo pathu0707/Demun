@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0; font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; text-align: center; overflow: hidden;
+    }
+    h1 { font-size: 3em; color: #ff4e88; text-shadow: 2px 2px #fff; }
+    nav { margin-top: 30px; }
+    nav a {
+      margin: 0 15px; padding: 10px 20px;
+      background: #fff; border-radius: 25px;
+      text-decoration: none; color: #ff4e88;
+      font-weight: bold; transition: 0.3s;
+    }
+    nav a:hover { background: #ff4e88; color: #fff; }
+    .confetti {
+      position: absolute; width: 10px; height: 10px;
+      background: #ff4e88; top: -10px; animation: fall 4s infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday [Her Name] 🎂</h1>
+  <nav>
+    <a href="countdown.html">Countdown</a>
+    <a href="gallery.html">Memories</a>
+    <a href="quiz.html">Fun Quiz</a>
+    <a href="surprise.html">Surprise</a>
+  </nav>
+  <script>
+    for(let i=0;i<40;i++){
+      let conf = document.createElement("div");
+      conf.className="confetti";
+      conf.style.left=Math.random()*100+"vw";
+      conf.style.background = `hsl(${Math.random()*360},70%,60%)`;
+      conf.style.animationDuration = (2+Math.random()*3)+"s";
+      document.body.appendChild(conf);
+    }
+  </script>
+</body>
+</html>

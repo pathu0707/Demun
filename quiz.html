@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Quiz</title>
+  <style>
+    body { margin:0; background:#ffe4e1; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family:sans-serif; }
+    h1 { color:#d63384; }
+    button { margin:10px; padding:10px 20px; border:none; border-radius:20px; background:#d63384; color:#fff; cursor:pointer; transition:0.3s; }
+    button:hover { background:#ff80bf; }
+    #result { margin-top:20px; font-size:1.2em; color:#333; }
+  </style>
+</head>
+<body>
+  <h1>🎉 Fun Friendship Quiz 🎉</h1>
+  <p>What’s my favorite color?</p>
+  <button onclick="check('blue')">Blue</button>
+  <button onclick="check('pink')">Pink</button>
+  <button onclick="check('green')">Green</button>
+  <div id="result"></div>
+  <a href="index.html">⬅ Back</a>
+  <script>
+    function check(ans){
+      if(ans==="pink") document.getElementById("result").innerText="🎉 Correct! You know me well 💖";
+      else document.getElementById("result").innerText="Oops! Try again 😅";
+    }
+  </script>
+</body>
+</html>

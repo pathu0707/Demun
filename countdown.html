@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Countdown</title>
+  <style>
+    body { margin:0; display:flex; justify-content:center; align-items:center;
+           height:100vh; background:#222; color:#fff; font-family:sans-serif; flex-direction:column;}
+    h1 { font-size:2.5em; color:#ffdb58; }
+    #timer { font-size:2em; margin-top:20px; }
+    a { margin-top:20px; color:#ffdb58; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <h1>Countdown to Your Special Day 🎉</h1>
+  <div id="timer"></div>
+  <a href="index.html">⬅ Back</a>
+  <script>
+    let target = new Date("2025-09-05 00:00:00").getTime();
+    setInterval(()=>{
+      let now = new Date().getTime();
+      let diff = target - now;
+      let d = Math.floor(diff/(1000*60*60*24));
+      let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+      let m = Math.floor((diff%(1000*60*60))/(1000*60));
+      let s = Math.floor((diff%(1000*60))/1000);
+      document.getElementById("timer").innerText = `${d}d ${h}h ${m}m ${s}s`;
+    },1000);
+  </script>
+</body>
+</html>

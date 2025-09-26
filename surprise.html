@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Surprise 🎁</title>
+  <style>
+    body { margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background:black; color:white; font-family:sans-serif; overflow:hidden; }
+    h1 { font-size:3em; color:#ff80bf; text-shadow:0 0 20px #fff; animation: glow 2s infinite alternate; }
+    @keyframes glow { from { text-shadow:0 0 5px #fff; } to { text-shadow:0 0 25px #ff80bf; } }
+    canvas { position:absolute; top:0; left:0; }
+    a { position:absolute; bottom:20px; color:#fff; }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday, Princess! 🎂</h1>
+  <a href="index.html">⬅ Back</a>
+  <canvas id="confetti"></canvas>
+  <script>
+    let canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+    canvas.width=innerWidth; canvas.height=innerHeight;
+    let conf=[];
+    for(let i=0;i<200;i++){ conf.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height, r:Math.random()*6+2, d:Math.random()*10}); }
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="rgba(255,255,255,0.8)"; ctx.beginPath();
+      for(let i=0;i<conf.length;i++){
+        let c=conf[i];
+        ctx.moveTo(c.x,c.y); ctx.arc(c.x,c.y,c.r,0,Math.PI*2,true);
+      }
+      ctx.fill();
+      update();
+    }
+    function update(){
+      for(let i=0;i<conf.length;i++){
+        let c=conf[i];
+        c.y+=Math.cos(c.d)+1; c.x+=Math.sin(c.d);
+        if(c.y>canvas.height){ conf[i]={x:Math.random()*canvas.width,y:0,r:c.r,d:c.d}; }
+      }
+    }
+    setInterval(draw,20);
+  </script>
+</body>
+</html>
